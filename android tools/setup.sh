@@ -51,7 +51,7 @@ case "${SHELL:-}" in
     echo
     echo "  # fish (~/.config/fish/config.fish)"
     echo "  set -gx ANDROID_HOME \"$SDK_ROOT\""
-    echo "  fish_add_path \"\$ANDROID_HOME/cmdline-tools/latest/bin\" \"\$ANDROID_HOME/platform-tools\""
+    echo "  fish_add_path --append \"\$ANDROID_HOME/cmdline-tools/latest/bin\" \"\$ANDROID_HOME/platform-tools\""
     ;;
   *)
     echo
