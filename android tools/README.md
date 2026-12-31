@@ -69,3 +69,8 @@ them automatically.
 - Source code for these tools (for building Android itself) lives in AOSP's
   `platform/tools` at <https://android.googlesource.com/platform/tools/> — that's only needed
   if you're working on Android/ROM development, not normal app development.
+
+## Additional AOSP utilities
+
+Small, runnable CLI utilities and the optional emulator installer are in
+[../aosp/README.md](../aosp/README.md). Each addition has its own folder and README.
