@@ -44,12 +44,21 @@ if [ -n "${TERMUX_VERSION:-}" ] && [ -x "$PREFIX/bin/adb" ]; then
   cp -f "$PREFIX/bin/adb" "$PREFIX/bin/fastboot" "$SDK_ROOT/platform-tools/"
 fi
 
-cat <<EOF
-
-Done! Add these lines to your ~/.bashrc or ~/.zshrc, then restart your terminal:
-
-  export ANDROID_HOME="$SDK_ROOT"
-  export PATH="\$ANDROID_HOME/cmdline-tools/latest/bin:\$ANDROID_HOME/platform-tools:\$PATH"
-
-Check with: adb version
-EOF
+echo
+echo "Done! To use the tools from any terminal, add this to your shell config:"
+case "${SHELL:-}" in
+  *fish*)
+    echo
+    echo "  # fish (~/.config/fish/config.fish)"
+    echo "  set -gx ANDROID_HOME \"$SDK_ROOT\""
+    echo "  fish_add_path \"\$ANDROID_HOME/cmdline-tools/latest/bin\" \"\$ANDROID_HOME/platform-tools\""
+    ;;
+  *)
+    echo
+    echo "  # bash/zsh (~/.bashrc or ~/.zshrc)"
+    echo "  export ANDROID_HOME=\"$SDK_ROOT\""
+    echo "  export PATH=\"\$ANDROID_HOME/cmdline-tools/latest/bin:\$ANDROID_HOME/platform-tools:\$PATH\""
+    ;;
+esac
+echo
+echo "Check with: adb version"
