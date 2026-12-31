@@ -7,7 +7,9 @@ SDK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMP_ZIP="$SDK_ROOT/cmdline-tools.zip"
 
 # On Termux (Android), install the dependencies via pkg first.
-if [ -n "${TERMUX_VERSION:-}" ]; then
+IS_TERMUX=0
+if [ -n "${TERMUX_VERSION:-}" ] || [ -d "/data/data/com.termux" ]; then
+  IS_TERMUX=1
   echo "Termux detected — installing curl, unzip, openjdk-17, android-tools..."
   pkg install -y curl unzip openjdk-17 android-tools
 fi
@@ -33,16 +35,16 @@ mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
 rm -f "$TMP_ZIP"
 
 SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-echo "Installing platform-tools (adb, fastboot)..."
-"$SDKMANAGER" "platform-tools" || true
+if [ "$IS_TERMUX" -eq 1 ]; then
+  echo "On Termux, using its ARM-compatible adb/fastboot (Google's are x86-64)..."
+  mkdir -p "$SDK_ROOT/platform-tools"
+  cp -f "$PREFIX/bin/adb" "$PREFIX/bin/fastboot" "$SDK_ROOT/platform-tools/"
+else
+  echo "Installing platform-tools (adb, fastboot)..."
+  "$SDKMANAGER" "platform-tools"
+fi
 echo "Accepting SDK licenses..."
 "$SDKMANAGER" --licenses || true
-
-# Google's platform-tools binaries are x86-64; on Termux use its ARM builds instead.
-if [ -n "${TERMUX_VERSION:-}" ] && [ -x "$PREFIX/bin/adb" ]; then
-  echo "Replacing x86-64 adb/fastboot with Termux's ARM-compatible builds..."
-  cp -f "$PREFIX/bin/adb" "$PREFIX/bin/fastboot" "$SDK_ROOT/platform-tools/"
-fi
 
 echo
 echo "Done! To use the tools from any terminal, add this to your shell config:"
