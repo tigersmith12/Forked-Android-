@@ -1,0 +1,8 @@
+# Downloaded Google SDK binaries (OS-specific, large — don't commit)
+cmdline-tools/
+platform-tools/
+build-tools/
+platforms/
+emulator/
+system-images/
+*.zip
